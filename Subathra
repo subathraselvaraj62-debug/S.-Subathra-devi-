@@ -1,0 +1,42 @@
+import smtplib
+from email.mime.text import MIMEText
+from datetime import datetime, timedelta
+import time
+
+# 1. User sets a reminder
+reminder_time = input("Enter reminder time (HH:MM, 24-hour format): ")
+reminder_message = input("Enter reminder message: ")
+user_email = input("Enter your email: ")
+
+# Convert input time to datetime object for today
+reminder_hour, reminder_minute = map(int, reminder_time.split(":"))
+now = datetime.now()
+reminder_datetime = datetime(now.year, now.month, now.day, reminder_hour, reminder_minute)
+
+# If the time has already passed today, schedule it for tomorrow
+if reminder_datetime < now:
+    reminder_datetime += timedelta(days=1)
+
+print(f"Reminder set for {reminder_datetime.strftime('%Y-%m-%d %H:%M')}")
+
+# 2. Wait until reminder time
+while True:
+    if datetime.now() >= reminder_datetime:
+        # 3. Send Email (simple simulation)
+        print(f"Reminder: {reminder_message}")
+        
+        # Uncomment below to actually send an email via SMTP
+        """
+        msg = MIMEText(reminder_message)
+        msg['Subject'] = 'Email Reminder'
+        msg['From'] = 'youremail@example.com'
+        msg['To'] = user_email
+
+        with smtplib.SMTP('smtp.example.com', 587) as server:
+            server.starttls()
+            server.login('youremail@example.com', 'password')
+            server.send_message(msg)
+        print("Email sent successfully!")
+        """
+        break
+    time.sleep(10)  # Check every 10 seconds
